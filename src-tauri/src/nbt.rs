@@ -369,6 +369,7 @@ fn send_nbt_reset(local_ip: Ipv4Addr, gateway_ip: Ipv4Addr) -> Result<(), String
     send_nbt_reset_to(local_ip, gateway_ip, HSFZ_PORT)
 }
 
+#[allow(dead_code)]
 pub fn parse_macos_arp(text: &str) -> Vec<Ipv4Addr> {
     text.lines()
         .filter_map(|line| {
