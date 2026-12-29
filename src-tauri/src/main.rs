@@ -47,7 +47,7 @@ fn inspect_volumes() -> Vec<Volume> {
     let mut volumes: Vec<_> = disks
         .list()
         .iter()
-        .filter(|d| d.is_removable())
+        .filter(|d| d.is_removable() && !volume::is_disk_image(d.mount_point()))
         .map(|d| {
             probe::take_issue();
             let path = d.mount_point();

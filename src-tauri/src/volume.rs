@@ -44,6 +44,23 @@ pub(crate) fn physical_target(part: &plist::Dictionary) -> Option<(String, Strin
 }
 
 #[cfg(target_os = "macos")]
+fn is_disk_image_info(info: &plist::Dictionary) -> bool {
+    info.get("BusProtocol").and_then(plist::Value::as_string) == Some("Disk Image")
+}
+
+/// Mounted disk images (for example the app's own DMG) are removable to
+/// sysinfo, but they are read-only and must never appear in the USB picker.
+#[cfg(target_os = "macos")]
+pub fn is_disk_image(path: &Path) -> bool {
+    info(path).is_some_and(|info| is_disk_image_info(&info))
+}
+
+#[cfg(not(target_os = "macos"))]
+pub fn is_disk_image(_path: &Path) -> bool {
+    false
+}
+
+#[cfg(target_os = "macos")]
 pub fn details(path: &Path) -> Option<Details> {
     let partition = info(path)?;
     let filesystem = partition
@@ -124,6 +141,16 @@ pub(crate) fn info(target: &Path) -> Option<plist::Dictionary> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn recognizes_mounted_disk_images() {
+        let mut info = plist::Dictionary::new();
+        info.insert("BusProtocol".into(), "Disk Image".into());
+        assert!(is_disk_image_info(&info));
+        info.insert("BusProtocol".into(), "USB".into());
+        assert!(!is_disk_image_info(&info));
+    }
+
     #[test]
     fn normalizes_partition_tables() {
         for raw in ["FDisk_partition_scheme", "dos", "MBR\r\n"] {
