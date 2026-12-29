@@ -2,6 +2,13 @@ name: Desktop
 
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      tag_name:
+        description: Existing release tag to publish artifacts to
+        required: false
+        type: string
+        default: ""
   push:
     tags: ["v*"]
   pull_request:
@@ -94,7 +101,7 @@ jobs:
 
   release:
     name: Publish GitHub Release
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: ${{ startsWith(github.ref, 'refs/tags/v') || inputs.tag_name != '' }}
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -114,5 +121,6 @@ jobs:
         run: node .github/check-artifacts.mjs release-assets
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ inputs.tag_name || github.ref_name }}
           files: release-assets/*
-          generate_release_notes: true
+          generate_release_notes: ${{ inputs.tag_name == '' }}
