@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.1](https://github.com/AppsGanin/nbt-access/compare/v0.12.0...v0.12.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **usb:** hide mounted disk images from volume picker ([d546495](https://github.com/AppsGanin/nbt-access/commit/d546495a005d184b91295c4fb998b43345a621ab))
+
 ## [0.12.0](https://github.com/AppsGanin/nbt-access/compare/v0.11.7...v0.12.0) (2026-12-29)
 
 
