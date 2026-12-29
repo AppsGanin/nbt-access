@@ -256,6 +256,7 @@ test("secondary 403 without Retry-After blocks online retries", async ({
 
 test("revalidate latest and prerelease using only the matching ETag", async ({
   page,
+  browserName,
 }) => {
   const seen: string[] = [];
   await page.route(api, (route) => {
@@ -273,6 +274,16 @@ test("revalidate latest and prerelease using only the matching ETag", async ({
     const list = url.includes("?per_page");
     if (validator) {
       seen.push((list ? "list" : "latest") + ":" + validator);
+      // Playwright WebKit cannot fulfill a 304 response through route.fulfill.
+      // Return the same validated payload instead; the request still proves
+      // that the matching ETag was sent back to GitHub.
+      if (browserName === "webkit")
+        return route.fulfill({
+          headers: { "access-control-expose-headers": "etag", etag: validator },
+          json: list
+            ? [{ ...release, prerelease: true, tag_name: "v2-test" }]
+            : release,
+        });
       return route.fulfill({ status: 304 });
     }
     if (url.includes("JayJay3071") && !list)
@@ -314,15 +325,14 @@ test("revalidate latest and prerelease using only the matching ETag", async ({
 test("clean expired, corrupt and removed catalog items without deleting preferences", async ({
   page,
 }) => {
-  await page.goto("/");
-  await page.evaluate((item) => {
+  await page.addInitScript((item) => {
     const entry = JSON.stringify({ checked: Date.now() - 8 * 86400000, item });
     localStorage.setItem("nbt-access.release.valinet/nbt-aacp", entry);
     localStorage.setItem("nbt-access.release.removed/repo", entry);
     localStorage.setItem("nbt-access.release.hu-craft1/NBTmonitor", "bad-json");
     localStorage.setItem("nbt-access.language", "en");
   }, release);
-  await page.reload();
+  await page.goto("/");
   await expect(page.locator("#tab-apps")).toContainText("Apps");
   expect(
     await page.evaluate(() =>
