@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>NBT Access использует локальную сеть, чтобы найти шлюз BMW по ENET, перезагрузить NBT и подключиться к нему по SSH. / NBT Access uses the local network to find the BMW gateway over ENET, reboot the NBT, and connect via SSH.</string>
+</dict>
+</plist>

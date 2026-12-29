@@ -1,0 +1,11 @@
+node_modules/
+build/
+src-tauri/target/
+src-tauri/gen/
+.DS_Store
+dist/
+test-results/
+playwright-report/
+
+__pycache__/
+*.pyc
