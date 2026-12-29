@@ -155,7 +155,7 @@ npm run tauri -- build           # нативный пакет
 
 - Playwright работает с локальным Vite и моками Tauri IPC; покрывает крайние случаи USB, масштабирование, скрытые вкладки и восстановление связи.
 - Проверки форматирования macOS-образа и SSH-сценария описаны в исходных тестах и используют временный образ диска / локальный mock SSH-сервер.
-- GitHub Actions (`.github/workflows/build.yml`) собирает пакеты для macOS, Windows и Ubuntu вручную, на pull request или по тегу `v*`. Тег `v*` также публикует сборки в GitHub Releases вместе с `SHA256SUMS.txt`.
+- GitHub Actions (`.github/workflows/build.yml`) собирает пакеты для macOS, Windows и Ubuntu при каждом push в `main`, на pull request, вручную или по тегу `v*`. Релиз публикует все шесть установщиков в GitHub Releases вместе с `SHA256SUMS.txt`.
 - Релизы готовит **release-please** по сообщениям в стиле Conventional Commits (`feat:`, `fix:` и т. д.). Смержите его release PR — версия и тег создадутся, а сборки опубликуются автоматически.
 
 ## Лицензия

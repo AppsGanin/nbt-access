@@ -159,7 +159,7 @@ npm run tauri -- build           # native bundle
 
 - Playwright runs against a local Vite server with mocked Tauri IPC; it also covers USB edge cases, scale factors, hidden tabs and reconnect behavior.
 - Field checks for macOS image formatting and SSH flow are described in the source tests and use a temporary disk image / local mock SSH server.
-- GitHub Actions (`.github/workflows/build.yml`) builds macOS, Windows and Ubuntu packages on manual runs, pull requests or `v*` tags. A `v*` tag also publishes the bundles to GitHub Releases with `SHA256SUMS.txt`.
+- GitHub Actions (`.github/workflows/build.yml`) builds macOS, Windows and Ubuntu packages on every push to `main`, pull requests, manual runs or `v*` tags. A release publishes all six installers to GitHub Releases with `SHA256SUMS.txt`.
 - Releases are prepared by **release-please** from Conventional Commit messages (`feat:`, `fix:` and so on). Merge its release PR to create the tag and publish the builds automatically.
 
 ## License
